@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Ramana</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    body {
+        margin:0;
+        background: linear-gradient(135deg, #ff9ec4, #a684ff, #7ee8fa, #fca1ff);
+        background-size: 400% 400%;
+        animation: gradientMove 10s ease infinite;
+        font-family: "Poppins", sans-serif;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        flex-direction:column;
+        height:100vh;
+        overflow:hidden;
+    }
+
+    @keyframes gradientMove {
+        0% {background-position: 0% 50%;}
+        50% {background-position: 100% 50%;}
+        100% {background-position: 0% 50%;}
+    }
+
+    #box {
+        width:250px;
+        height:250px;
+        background:#ffccf0;
+        border-radius:20px;
+        box-shadow:0 0 40px #ff4bc7;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        font-size:24px;
+        color:#ff007f;
+        font-weight:bold;
+        cursor:pointer;
+        opacity:0;
+        transition:0.5s;
+        animation: fadeIn 2s forwards 3s;
+        text-align:center;
+    }
+
+    @keyframes fadeIn {
+        to { opacity:1; }
+    }
+
+    #box:hover {
+        transform:scale(1.05);
+        box-shadow:0 0 55px #ff29c2;
+    }
+
+    #poem {
+        display:none;
+        font-size:22px;
+        padding:20px;
+        color:white;
+        text-shadow:0 0 10px black;
+        text-align:center;
+        animation: poemFade 3s forwards;
+    }
+
+    @keyframes poemFade {
+        from { opacity:0; transform:translateY(20px);}
+        to { opacity:1; transform:translateY(0);}
+    }
+
+    #ending {
+        display:none;
+        text-align:center;
+        margin-top:20px;
+        font-size:16px;
+        color:#ffb6c1;
+        text-shadow: 0 0 8px #ff69b4;
+        animation: endingFade 2s forwards;
+        position:relative;
+    }
+
+    @keyframes endingFade {
+        from {opacity:0; transform:translateY(10px);}
+        to {opacity:1; transform:translateY(0);}
+    }
+
+    /* floating sparkles */
+    .sparkle {
+        position:absolute;
+        font-size:16px;
+        animation: floaty 3s infinite;
+        pointer-events:none;
+    }
+
+    @keyframes floaty {
+        0%{transform:translateY(0);}
+        50%{transform:translateY(-12px);}
+        100%{transform:translateY(0);}
+    }
+
+</style>
+</head>
+
+<body>
+
+<audio id="bgmusic" src="https://files.catbox.moe/1nq1g7.mp3"></audio>
+
+<div id="box">Ramana, Touch This ??</div>
+
+<div id="poem">
+    ????<br>
+    <span style="color:#ffe6ff;">
+    "??????? ?????? ??? ??<br>
+    ???? ?????? ???????…<br><br>
+
+    ?????? ????? ???<br>
+    ?????? ???????? ??<br>
+    ???? ???? ????????? ???????"<br>
+    </span>
+    <br>???
+</div>
+
+<div id="ending">
+  ?????? — ??????? ????, ???? *ugly* ?? *very loving* ???? Aashik ??? ????
+</div>
+
+<script>
+let box = document.getElementById("box");
+let poem = document.getElementById("poem");
+let ending = document.getElementById("ending");
+let music = document.getElementById("bgmusic");
+
+box.addEventListener("click", function() {
+    box.style.display = "none";
+    poem.style.display = "block";
+    music.play();
+
+    // show ending after 4s
+    setTimeout(()=>{
+        ending.style.display = "block";
+
+        // spawn floating sparkles around ending
+        for(let i=0;i<12;i++){
+            let sparkle = document.createElement("div");
+            sparkle.className="sparkle";
+            sparkle.textContent="?";
+            sparkle.style.left = (Math.random()*90)+"%";
+            sparkle.style.top = (Math.random()*20 + 60)+"%";
+            sparkle.style.fontSize = (12 + Math.random()*14)+"px";
+            sparkle.style.animationDuration = (2 + Math.random()*2) + "s";
+            document.body.appendChild(sparkle);
+
+            // remove after animation
+            setTimeout(()=>{ sparkle.remove(); }, 4000);
+        }
+
+    },4000);
+});
+</script>
+
+</body>
+</html>
+
+
